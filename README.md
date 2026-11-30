@@ -113,39 +113,39 @@ Implemented components in the repository:
 
 Boot system
 
-* Two-stage bootloader written in x86_64 assembly
+- Two-stage bootloader written in x86_64 assembly
 
 Kernel
 
-* Kernel entry point
-* Basic screen output through `kprintf`
-* Kernel utility library (`libk`)
+- Kernel entry point
+- Basic screen output through `kprintf`
+- Kernel utility library (`libk`)
 
 Libraries
 
-* Minimal kernel printing library
-* Early libc structure
+- Minimal kernel printing library
+- Early libc structure
 
 Drivers
 
-* keyboard driver
-* ATA storage driver
-* VGA video driver
+- keyboard driver
+- ATA storage driver
+- VGA video driver
 
 Filesystem layer
 
-* Virtual filesystem interface
-* FAT filesystem implementation (early stage)
+- Virtual filesystem interface
+- FAT filesystem implementation (early stage)
 
 Userland foundation
 
-* initial directory structure for user programs
+- initial directory structure for user programs
 
 Build tools
 
-* disk image builder
-* filesystem builder
-* ISO generation scripts
+- disk image builder
+- filesystem builder
+- ISO generation scripts
 
 
 # Kernel Example
@@ -240,11 +240,11 @@ docs/
 
 STRIX is primarily a learning project intended to explore:
 
-* operating system architecture
-* bootloader development
-* kernel programming
-* hardware interaction
-* filesystem design
+- operating system architecture
+- bootloader development
+- kernel programming
+- hardware interaction
+- filesystem design
 
 
 # License
