@@ -22,7 +22,7 @@ SRC = \
 kernel/core/init.c \
 kernel/core/kernel.c \
 kernel/core/panic.c \
-kernel/core/interrupt.c \
+kernel/interrupts/interrupt.c \
 arch/x86_64/cpu/gdt.c \
 arch/x86_64/cpu/gdt_flush.c \
 arch/x86_64/cpu/tss.c \
@@ -31,6 +31,8 @@ arch/x86_64/interrupts/idt.c \
 drivers/video/vga/vga.c \
 libk/kprintf.c \
 arch/x86_64/interrupts/pic.c \
+drivers/input/keyboard.c \
+kernel/irq/irq.c \
 mm/pmm.c \
 mm/vmm.c \
 mm/heap.c

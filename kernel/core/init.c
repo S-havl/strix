@@ -1,7 +1,7 @@
 #include <arch/x86_64/cpu/gdt.h>
 #include <arch/x86_64/interrupts/idt.h>
 #include <arch/x86_64/interrupts/pic.h>
-#include <kernel/core/interrupt.h>
+#include <kernel/interrupts/interrupt.h>
 #include <mm/heap.h>
 #include <mm/pmm.h>
 #include <mm/vmm.h>
