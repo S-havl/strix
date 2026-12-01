@@ -1,9 +1,5 @@
 section	.text
 
-global	isr0
-global	isr1
-global	isr2
-global	isr3
 global	isr_common
 
 extern	interrupt_dispatcher
@@ -168,6 +164,16 @@ isr31:
 	push	qword	31
 	jmp	isr_common
 
+isr32:
+	push	qword	0
+	push	qword	32
+	jmp	isr_common
+
+isr33:
+	push	qword	0
+	push	qword	33
+	jmp	isr_common
+
 isr_common:
 	cld
 
@@ -254,3 +260,5 @@ isr_stub_table:
 	dq	isr29
 	dq	isr30
 	dq	isr31
+	dq	isr32
+	dq	isr33

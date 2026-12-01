@@ -13,10 +13,12 @@
 #define ICW1_ICW4 0x01
 #define ICW4_8086 0x01
 
+#define PIC_EOI 0x20
+
 #define OFFSET1 0x20
 #define OFFSET2 0x28
 
-static uint8_t inb(uint16_t port)
+uint8_t inb(uint16_t port)
 {
     uint8_t ret;
     __asm__ __volatile__("inb %1, %0" : "=a"(ret) : "Nd"(port));
@@ -26,6 +28,15 @@ static uint8_t inb(uint16_t port)
 static void outb(uint16_t port, uint8_t val)
 {
     __asm__ __volatile__("outb %0, %1" : : "a"(val), "Nd"(port));
+}
+
+void pic_send_eoi(uint8_t irq)
+{
+    if (irq >= 8) {
+        outb(PICSLAVE_CMD, PIC_EOI);
+    }
+
+    outb(PICMASTER_CMD, PIC_EOI);
 }
 
 static inline void io_wait(void) { __asm__ __volatile__("outb %0, $0x80" : : "a"((uint8_t)0)); }
@@ -57,6 +68,6 @@ void pic_init(void)
     outb(PICSLAVE_DATA, ICW4_8086);
     io_wait();
 
-    outb(PICMASTER_DATA, 0xFD); // off = mask1
+    outb(PICMASTER_DATA, 0xFD); // off = mask1 unmask IRQ 1
     outb(PICSLAVE_DATA, 0xFF);  // off = mask2
 }

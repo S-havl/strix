@@ -37,11 +37,12 @@ Kernel output:
 [ OK ] GDT initialized.
 [ OK ] TSS initialized.
 [ OK ] CS reloaded.
-[ OK ] Physical Memory Manager initialized.
-[ OK ] Virtual Memory Manager initialized.
 [ OK ] IDT initialized.
 [ OK ] IDT HANDLERS initialized.
+[ OK ] Physical Memory Manager initialized.
+[ OK ] Virtual Memory Manager initialized.
 [ OK ] PIC initialized and remapped.
+[ OK ] HEAP initialized.
 Entering long mode...
 ELF successfully detected. Entry point: 0x
 0010006C

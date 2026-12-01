@@ -1,5 +1,6 @@
 #include <arch/x86_64/interrupts/interrupt_frame.h>
-#include <kernel/core/interrupt.h>
+#include <kernel/interrupts/interrupt.h>
+#include <kernel/irq/irq.h>
 
 #include <libk/kprintf.h>
 #include <stddef.h>
@@ -248,6 +249,7 @@ void interrupt_handlers_init(void)
     register_interrupt_handler(29, reserved_vector_29_handler);
     register_interrupt_handler(30, reserved_vector_30_handler);
     register_interrupt_handler(31, reserved_vector_31_handler);
+    register_interrupt_handler(33, keyboard_interrupt_handler);
 }
 
 void interrupt_dispatcher(interrupt_frame_t* frame)
