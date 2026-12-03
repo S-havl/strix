@@ -1,7 +1,7 @@
 #pragma once
 #include <stdint.h>
 
-struct TSS {
+typedef struct tss {
     uint32_t reserved0;
     uint64_t rsp0;
     uint64_t rsp1;
@@ -17,8 +17,8 @@ struct TSS {
     uint64_t reserved2;
     uint16_t reserved3;
     uint16_t io_map_base;
-} __attribute__((packed));
+} __attribute__((packed)) tss_t;
 
-extern struct TSS tss;
+extern tss_t tss;
 
 void tss_flush(uint16_t selector);
