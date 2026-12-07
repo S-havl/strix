@@ -11,29 +11,29 @@
 #define GDT_FLAGS_DATA (GDT_FLAG_GRANULARITY)
 
 #pragma pack(push, 1)
-typedef struct GDTEntry {
+typedef struct gdt_entry {
     uint16_t limit_low;
     uint16_t base_low;
     uint8_t  base_middle;
     uint8_t  access;
     uint8_t  granularity;
     uint8_t  base_high;
-} GDTEntry_t;
+} gdt_entry_t;
 
-typedef struct GDTR {
+typedef struct gdtr {
     uint16_t limit;
     uint64_t base;
-} GDTR_t;
+} gdtr_t;
 #pragma pack(pop)
 
-static GDTEntry_t gdt[GDT_SIZE] __attribute__((aligned(8)));
-static GDTR_t     gdtr;
-void              gdt_flush(void* gdtr_ptr);
+static gdt_entry_t gdt[GDT_SIZE] __attribute__((aligned(8)));
+static gdtr_t      gdtr;
+void               gdt_flush(void* gdtr_ptr);
 
-static void set_gdt_entry(GDTEntry_t* entry, uint32_t base, uint32_t limit, uint8_t access,
+static void set_gdt_entry(gdt_entry_t* entry, uint32_t base, uint32_t limit, uint8_t access,
                           uint8_t flags)
 {
-    *entry = (GDTEntry_t){0};
+    *entry = (gdt_entry_t){0};
 
     entry->base_low    = base & 0xFFFF;
     entry->base_middle = (base >> 16) & 0xFF;

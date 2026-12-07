@@ -5,7 +5,7 @@
 #define KERNEL_CS 0x08
 
 #pragma pack(push, 1)
-typedef struct IDTEntry {
+typedef struct idt_entry {
     uint16_t offset_low;
     uint16_t selector;
     uint8_t  ist;
@@ -13,21 +13,21 @@ typedef struct IDTEntry {
     uint16_t offset_mid;
     uint32_t offset_high;
     uint32_t zero;
-} IDTEntry_t;
+} idt_entry_t;
 
-typedef struct IDTR {
+typedef struct idtr {
     uint16_t limit;
     uint64_t base;
-} IDTR_t;
+} idtr_t;
 #pragma pack(pop)
 
-IDTEntry_t idt[IDT_SIZE];
-IDTR_t     idtr;
+idt_entry_t idt[IDT_SIZE];
+idtr_t      idtr;
 
-static void set_idt_entry(IDTEntry_t* entry, uint64_t offset, uint16_t selector, uint8_t ist,
+static void set_idt_entry(idt_entry_t* entry, uint64_t offset, uint16_t selector, uint8_t ist,
                           uint8_t type_attributes)
 {
-    *entry = (IDTEntry_t){0};
+    *entry = (idt_entry_t){0};
 
     entry->offset_low      = offset & 0xFFFF;
     entry->selector        = selector;

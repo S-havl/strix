@@ -120,29 +120,11 @@ Kernel
 Libraries
 
 - Minimal kernel printing library
-- Early libc structure
 
 Drivers
 
 - keyboard driver
-- ATA storage driver
 - VGA video driver
-
-Filesystem layer
-
-- Virtual filesystem interface
-- FAT filesystem implementation (early stage)
-
-Userland foundation
-
-- initial directory structure for user programs
-
-Build tools
-
-- disk image builder
-- filesystem builder
-- ISO generation scripts
-
 
 # Kernel Example
 
@@ -208,21 +190,6 @@ Debug the kernel using GDB:
 make gdb
 ```
 
-
-# Tools
-
-The project includes helper scripts for building disk images and filesystems.
-
-```
-tools/
-    fs-builder.py
-    image-builder.sh
-    iso-creator.sh
-```
-
-These scripts automate the process of creating bootable images.
-
-
 # Documentation
 
 Additional notes and technical documentation are available in:
@@ -236,14 +203,12 @@ docs/
 
 STRIX is primarily a learning project intended to explore:
 
-- operating system architecture
-- bootloader development
-- kernel programming
-- hardware interaction
-- filesystem design
-
+- Operating systems Architecture
+- Operating systems Engineering
+- Bootloader development
+- Kernel programming
+- Hardware interaction
 
 # License
 
 GNU General Public License v3.0
-
