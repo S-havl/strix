@@ -15,6 +15,13 @@ void kprintf(uint8_t text_color, uint8_t background_color, const char* str)
     }
 }
 
+void kputchar(uint8_t text_color, uint8_t background_color, const char c)
+{
+    vga_set_char_color(text_color, background_color);
+
+    vga_putchar(c);
+}
+
 void kprintf_hex64(uint8_t text_color, uint8_t background_color, uint64_t value)
 {
     vga_set_char_color(text_color, background_color);
