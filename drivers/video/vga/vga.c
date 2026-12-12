@@ -3,30 +3,74 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#define VGA_WIDTH 80
-#define VGA_HEIGHT 25
+#define CRTC_ADDRESS_REGISTER 0x3D4
+#define CRTC_DATA_REGISTER 0x3D5
+#define CURSOR_START_REGISTER 0x0A
+#define CURSOR_END_REGISTER 0x0B
+#define CURSOR_LOCATION_HIGH_REGISTER 0x0E
+#define CURSOR_LOCATION_LOW_REGISTER 0x0F
 
-static volatile uint16_t* const vga    = (volatile uint16_t*)VGA_MEMORY;
-static size_t                   cursor = 0;
+#define VGA_WIDTH 80U
+#define VGA_HEIGHT 25U
+
+static size_t cursor = 0;
 
 uint8_t VGA_COLOR = 0x0A;
 
+static inline __attribute__((always_inline)) uint8_t inb(uint16_t port)
+{
+    uint8_t ret;
+    __asm__ __volatile__("inb %1, %0" : "=a"(ret) : "Nd"(port));
+    return ret;
+}
+
+static inline __attribute__((always_inline)) void outb(uint16_t port, uint8_t val)
+{
+    __asm__ __volatile__("outb %0, %1" : : "a"(val), "Nd"(port));
+}
+
+static void vga_sync_cursor(size_t pos)
+{
+    uint16_t p = (uint16_t)pos;
+
+    outb(CRTC_ADDRESS_REGISTER, CURSOR_LOCATION_LOW_REGISTER);
+    outb(CRTC_DATA_REGISTER, (uint8_t)(p & 0xFFU));
+
+    outb(CRTC_ADDRESS_REGISTER, CURSOR_LOCATION_HIGH_REGISTER);
+    outb(CRTC_DATA_REGISTER, (uint8_t)((p >> 8) & 0xFFU));
+}
+
+void vga_set_cursor_pos(uint16_t x, uint16_t y)
+{
+    vga_sync_cursor((size_t)y * VGA_WIDTH + (size_t)x);
+}
+
 void vga_putchar(const char c)
 {
+    const size_t max_cells = (size_t)VGA_WIDTH * (size_t)VGA_HEIGHT;
+
+    if (cursor >= max_cells) {
+        cursor = 0;
+    }
+
     if (c == '\n') {
-        cursor += VGA_WIDTH - (cursor % VGA_WIDTH);
-
-        if (cursor >= VGA_WIDTH * VGA_HEIGHT)
+        cursor += (size_t)VGA_WIDTH - (cursor % (size_t)VGA_WIDTH);
+        if (cursor >= max_cells) {
             cursor = 0;
+        }
 
+        vga_sync_cursor(cursor);
         return;
     }
 
-    if (cursor >= VGA_WIDTH * VGA_HEIGHT)
-        cursor = 0;
-
     vga[cursor] = ((uint16_t)VGA_COLOR << 8) | (uint8_t)c;
     cursor++;
+
+    if (cursor >= max_cells) {
+        cursor = 0;
+    }
+
+    vga_sync_cursor(cursor);
 }
 
 void vga_set_char_color(uint8_t text_color, uint8_t background_color)
