@@ -8,18 +8,22 @@ UseTab:          Never
 
 BreakBeforeBraces: Custom
 BraceWrapping:
-  AfterFunction:   true
+  AfterFunction:         true
   AfterControlStatement: false
-  AfterStruct:     false
-  AfterEnum:       false
-  BeforeElse:      false
+  AfterStruct:           false
+  AfterEnum:             false
+  BeforeElse:            false
 
 IndentCaseLabels: true
+PointerAlignment: Right
 
-PointerAlignment: Left
+AlignConsecutiveAssignments:  None
+AlignConsecutiveDeclarations: None
 
-AlignConsecutiveAssignments: true
-AlignConsecutiveDeclarations: true
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine:      false
+ReflowComments:                     true
+SortIncludes:                       Never
 
 ColumnLimit:     100
 ...

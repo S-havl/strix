@@ -75,15 +75,15 @@ void ps_two_keyboard_driver(void)
         goto out_eoi;
     }
 
-    uint8_t scancode     = inb(0x60);
-    bool    key_released = (scancode & 0x80) != 0;
-    uint8_t key_code     = scancode & 0x7F;
+    uint8_t scancode = inb(0x60);
+    bool key_released = (scancode & 0x80) != 0;
+    uint8_t key_code = scancode & 0x7F;
 
     if (key_released) {
         goto out_eoi;
     } else {
-        keycode_t key       = translate_scancode_set1(key_code);
-        char      ascii_key = keycode_to_char(key);
+        keycode_t key = translate_scancode_set1(key_code);
+        char ascii_key = keycode_to_char(key);
         kputchar(COLOR_YELLOW, COLOR_RED, ascii_key);
         // kprintf_hex64(COLOR_YELLOW, COLOR_RED, key_code);
     }

@@ -4,7 +4,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-void kprintf(uint8_t text_color, uint8_t background_color, const char* str)
+void kprintf(uint8_t text_color, uint8_t background_color, const char *str)
 {
     vga_set_char_color(text_color, background_color);
 
