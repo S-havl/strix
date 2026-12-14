@@ -51,16 +51,16 @@ static void vmm_map(const uint64_t virtual_memory_address, const uint64_t physic
 {
     uint64_t virtual_address_pml4_index = (virtual_memory_address >> 39) & 0x1FFULL;
     uint64_t virtual_address_pdpt_index = (virtual_memory_address >> 30) & 0x1FFULL;
-    uint64_t virtual_address_pd_index   = (virtual_memory_address >> 21) & 0x1FFULL;
-    uint64_t virtual_address_pt_index   = (virtual_memory_address >> 12) & 0x1FFULL;
+    uint64_t virtual_address_pd_index = (virtual_memory_address >> 21) & 0x1FFULL;
+    uint64_t virtual_address_pt_index = (virtual_memory_address >> 12) & 0x1FFULL;
     // uint64_t virtual_address_offset     = (virtual_memory_address >> 0) & 0xFFFULL;
 
-    uint64_t           pml4_entry = pml4.entries[virtual_address_pml4_index];
-    volatile uint64_t* ptr_new_pdpt_physical_address;
+    uint64_t pml4_entry = pml4.entries[virtual_address_pml4_index];
+    volatile uint64_t *ptr_new_pdpt_physical_address;
 
     if (!(pml4_entry & PAGE_PRESENT)) {
         uint64_t new_pdpt_physical_address = pmm_alloc_page();
-        ptr_new_pdpt_physical_address      = (volatile uint64_t*)new_pdpt_physical_address;
+        ptr_new_pdpt_physical_address = (volatile uint64_t *)new_pdpt_physical_address;
 
         for (size_t i = 0; i < 512; i++) {
             ptr_new_pdpt_physical_address[i] = 0x00ULL;
@@ -69,15 +69,15 @@ static void vmm_map(const uint64_t virtual_memory_address, const uint64_t physic
         pml4.entries[virtual_address_pml4_index] =
             new_pdpt_physical_address | PAGE_PRESENT | PAGE_READ_WRITE;
     } else {
-        ptr_new_pdpt_physical_address = (volatile uint64_t*)(pml4_entry & 0xFFFFFFFFFFFFF000ULL);
+        ptr_new_pdpt_physical_address = (volatile uint64_t *)(pml4_entry & 0xFFFFFFFFFFFFF000ULL);
     }
 
-    uint64_t           pdpt_entry = ptr_new_pdpt_physical_address[virtual_address_pdpt_index];
-    volatile uint64_t* ptr_new_pd_physical_address;
+    uint64_t pdpt_entry = ptr_new_pdpt_physical_address[virtual_address_pdpt_index];
+    volatile uint64_t *ptr_new_pd_physical_address;
 
     if (!(pdpt_entry & PAGE_PRESENT)) {
         uint64_t new_pd_physical_address = pmm_alloc_page();
-        ptr_new_pd_physical_address      = (volatile uint64_t*)new_pd_physical_address;
+        ptr_new_pd_physical_address = (volatile uint64_t *)new_pd_physical_address;
 
         for (size_t i = 0; i < 512; i++) {
             ptr_new_pd_physical_address[i] = 0x00ULL;
@@ -86,15 +86,15 @@ static void vmm_map(const uint64_t virtual_memory_address, const uint64_t physic
         ptr_new_pdpt_physical_address[virtual_address_pdpt_index] =
             new_pd_physical_address | PAGE_PRESENT | PAGE_READ_WRITE;
     } else {
-        ptr_new_pd_physical_address = (volatile uint64_t*)(pdpt_entry & 0xFFFFFFFFFFFFF000ULL);
+        ptr_new_pd_physical_address = (volatile uint64_t *)(pdpt_entry & 0xFFFFFFFFFFFFF000ULL);
     }
 
-    uint64_t           pd_entry = ptr_new_pd_physical_address[virtual_address_pd_index];
-    volatile uint64_t* ptr_new_pt_physical_address;
+    uint64_t pd_entry = ptr_new_pd_physical_address[virtual_address_pd_index];
+    volatile uint64_t *ptr_new_pt_physical_address;
 
     if (!(pd_entry & PAGE_PRESENT)) {
         uint64_t new_pt_physical_address = pmm_alloc_page();
-        ptr_new_pt_physical_address      = (volatile uint64_t*)new_pt_physical_address;
+        ptr_new_pt_physical_address = (volatile uint64_t *)new_pt_physical_address;
 
         for (size_t i = 0; i < 512; i++) {
             ptr_new_pt_physical_address[i] = 0x00ULL;
@@ -103,7 +103,7 @@ static void vmm_map(const uint64_t virtual_memory_address, const uint64_t physic
         ptr_new_pd_physical_address[virtual_address_pd_index] =
             new_pt_physical_address | PAGE_PRESENT | PAGE_READ_WRITE;
     } else {
-        ptr_new_pt_physical_address = (volatile uint64_t*)(pd_entry & 0xFFFFFFFFFFFFF000ULL);
+        ptr_new_pt_physical_address = (volatile uint64_t *)(pd_entry & 0xFFFFFFFFFFFFF000ULL);
     }
 
     ptr_new_pt_physical_address[virtual_address_pt_index] = physical_memory_address | flags;
@@ -113,26 +113,26 @@ static void vmm_unmap(const uint64_t virtual_memory_address)
 {
     uint64_t virtual_address_pml4_index = (virtual_memory_address >> 39) & 0x1FFULL;
     uint64_t virtual_address_pdpt_index = (virtual_memory_address >> 30) & 0x1FFULL;
-    uint64_t virtual_address_pd_index   = (virtual_memory_address >> 21) & 0x1FFULL;
-    uint64_t virtual_address_pt_index   = (virtual_memory_address >> 12) & 0x1FFULL;
+    uint64_t virtual_address_pd_index = (virtual_memory_address >> 21) & 0x1FFULL;
+    uint64_t virtual_address_pt_index = (virtual_memory_address >> 12) & 0x1FFULL;
 
     uint64_t pml4_entry = pml4.entries[virtual_address_pml4_index];
     if (!(pml4_entry & PAGE_PRESENT)) {
         return;
     }
-    volatile uint64_t* pdpt = (volatile uint64_t*)(pml4_entry & 0xFFFFFFFFFFFFF000ULL);
+    volatile uint64_t *pdpt = (volatile uint64_t *)(pml4_entry & 0xFFFFFFFFFFFFF000ULL);
 
     uint64_t pdpt_entry = pdpt[virtual_address_pdpt_index];
     if (!(pdpt_entry & PAGE_PRESENT)) {
         return;
     }
-    volatile uint64_t* pd = (volatile uint64_t*)(pdpt_entry & 0xFFFFFFFFFFFFF000ULL);
+    volatile uint64_t *pd = (volatile uint64_t *)(pdpt_entry & 0xFFFFFFFFFFFFF000ULL);
 
     uint64_t pd_entry = pd[virtual_address_pd_index];
     if (!(pd_entry & PAGE_PRESENT)) {
         return;
     }
-    volatile uint64_t* pt = (volatile uint64_t*)(pd_entry & 0xFFFFFFFFFFFFF000ULL);
+    volatile uint64_t *pt = (volatile uint64_t *)(pd_entry & 0xFFFFFFFFFFFFF000ULL);
 
     uint64_t pt_entry = pt[virtual_address_pt_index];
     if (!(pt_entry & PAGE_PRESENT)) {

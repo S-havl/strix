@@ -19,21 +19,21 @@ typedef struct e820_entry {
 #pragma pack(pop)
 
 typedef enum {
-    ACPI_MEM_USABLE       = 1,
-    ACPI_MEM_RESERVED     = 2,
+    ACPI_MEM_USABLE = 1,
+    ACPI_MEM_RESERVED = 2,
     ACPI_MEM_ACPI_RECLAIM = 3,
-    ACPI_MEM_NVS          = 4,
-    ACPI_MEM_UNUSABLE     = 5,
-    ACPI_MEM_DISABLED     = 6,
-    ACPI_MEM_PERSISTENT   = 7,
-    ACPI_MEM_UNACCEPTED   = 8,
-    ACPI_MEM_OEM_DEFINED  = 12,
+    ACPI_MEM_NVS = 4,
+    ACPI_MEM_UNUSABLE = 5,
+    ACPI_MEM_DISABLED = 6,
+    ACPI_MEM_PERSISTENT = 7,
+    ACPI_MEM_UNACCEPTED = 8,
+    ACPI_MEM_OEM_DEFINED = 12,
 } acpi_memory_type_t;
 
 #define ACPI_MEM_OEM_DEFINED_HIGH 0xF0000000 // to 0xFFFFFFFF
 
-void     init_physical_memory_manager(void);
+void init_physical_memory_manager(void);
 uint64_t pmm_alloc_page(void);
-void     pmm_free_page(uint64_t used_page_address);
+void pmm_free_page(uint64_t used_page_address);
 uint64_t pmm_get_bitmap_end_addr(void);
-void     pmm_lock_region(uint64_t start_addr, uint64_t length);
+void pmm_lock_region(uint64_t start_addr, uint64_t length);
