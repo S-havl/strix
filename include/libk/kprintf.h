@@ -26,7 +26,6 @@
 #define COLOR_WHITE 15         /* White */
 
 void kprintf(uint8_t text_color, uint8_t background_color, const char* str);
-
+void kputchar(uint8_t text_color, uint8_t background_color, const char c);
 void kprintf_hex64(uint8_t text_color, uint8_t background_color, uint64_t value);
-
 void clear_screen();
