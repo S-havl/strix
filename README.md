@@ -9,9 +9,7 @@ The goal of the project is to explore low-level system development by implementi
 This repository contains the early development of the system including the bootloader, kernel core, basic drivers, filesystem foundations, and supporting libraries.
 
 <p align="center">
-  <img src="docs/media/inspection_e820_bitmap.png" alt="inspection e820 bitmap" width="49%">
-  &nbsp;
-  <img src="docs/media/handlers-vga-test.png" alt="exception and interrupt handlers" width="49%">
+  <img src="docs/media/hardcoded-test-shell.png" alt="hardcoded test shell" width="99%">
 </p>
 
 # Current Status
