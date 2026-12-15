@@ -15,6 +15,7 @@
 
 static size_t cursor = 0;
 
+static const uint8_t VGA_DEFAULT_COLOR = 0x07;
 uint8_t VGA_COLOR = 0x0A;
 
 static inline __attribute__((always_inline)) uint8_t inb(uint16_t port)
@@ -27,6 +28,24 @@ static inline __attribute__((always_inline)) uint8_t inb(uint16_t port)
 static inline __attribute__((always_inline)) void outb(uint16_t port, uint8_t val)
 {
     __asm__ __volatile__("outb %0, %1" : : "a"(val), "Nd"(port));
+}
+
+static uint16_t vga_entry(char c, uint8_t color) { return ((uint16_t)color << 8) | (uint8_t)c; }
+
+static void vga_scroll(void)
+{
+    const size_t max_cells = (size_t)VGA_WIDTH * (size_t)VGA_HEIGHT;
+    const size_t last_row_start = (size_t)(VGA_HEIGHT - 1U) * (size_t)VGA_WIDTH;
+
+    for (size_t i = (size_t)VGA_WIDTH; i < max_cells; i++) {
+        vga[i - (size_t)VGA_WIDTH] = vga[i];
+    }
+
+    for (size_t i = last_row_start; i < max_cells; i++) {
+        vga[i] = vga_entry(' ', VGA_DEFAULT_COLOR);
+    }
+
+    cursor = last_row_start;
 }
 
 static void vga_sync_cursor(size_t pos)
@@ -50,13 +69,13 @@ void vga_putchar(const char c)
     const size_t max_cells = (size_t)VGA_WIDTH * (size_t)VGA_HEIGHT;
 
     if (cursor >= max_cells) {
-        cursor = 0;
+        vga_scroll();
     }
 
     if (c == '\n') {
         cursor += (size_t)VGA_WIDTH - (cursor % (size_t)VGA_WIDTH);
         if (cursor >= max_cells) {
-            cursor = 0;
+            vga_scroll();
         }
 
         vga_sync_cursor(cursor);
@@ -67,7 +86,7 @@ void vga_putchar(const char c)
     cursor++;
 
     if (cursor >= max_cells) {
-        cursor = 0;
+        vga_scroll();
     }
 
     vga_sync_cursor(cursor);

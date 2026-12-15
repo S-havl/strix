@@ -122,7 +122,7 @@ void init_physical_memory_manager(void)
 {
     pmm_bitmap = (uint8_t *)_kernel_end;
 
-    inspect_e820_map_entries(e820_map, e820_count);
+    // inspect_e820_map_entries(e820_map, e820_count);
 
     uint64_t total_ram_bytes = 0;
     uint64_t max_physical_address = 0;
@@ -161,29 +161,4 @@ void init_physical_memory_manager(void)
     pmm_lock_region(0, KERNEL_START_ADDR);
 
     pmm_lock_region(heap_get_start_addr(), HEAP_INITIAL_SIZE);
-
-    kprintf(COLOR_LIGHT_MAGENTA, COLOR_BLACK, "TRB: ");
-    kprintf_hex64(COLOR_LIGHT_BLUE, COLOR_BLACK, total_ram_bytes);
-
-    kprintf(COLOR_LIGHT_MAGENTA, COLOR_BLACK, " TRP: ");
-    kprintf_hex64(COLOR_LIGHT_BLUE, COLOR_BLACK, total_ram_pages);
-
-    kprintf(COLOR_LIGHT_MAGENTA, COLOR_BLACK, " TBS: ");
-    kprintf_hex64(COLOR_LIGHT_BLUE, COLOR_BLACK, total_bitmap_size);
-
-    /*---------- PMM: ALLOC AND FREE TEST  ----------*/
-    uint64_t page_free_address1 = pmm_alloc_page();
-    kprintf_hex64(COLOR_LIGHT_BLUE, COLOR_BLACK, page_free_address1);
-
-    uint64_t page_free_address2 = pmm_alloc_page();
-    kprintf(COLOR_LIGHT_MAGENTA, COLOR_BLACK, " ");
-    kprintf_hex64(COLOR_LIGHT_BLUE, COLOR_BLACK, page_free_address2);
-
-    uint64_t page_free_address3 = pmm_alloc_page();
-    kprintf(COLOR_LIGHT_MAGENTA, COLOR_BLACK, " ");
-    kprintf_hex64(COLOR_LIGHT_BLUE, COLOR_BLACK, page_free_address3);
-
-    pmm_free_page(page_free_address1);
-    pmm_free_page(page_free_address2);
-    pmm_free_page(page_free_address3);
 }

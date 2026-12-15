@@ -84,7 +84,7 @@ void ps_two_keyboard_driver(void)
     } else {
         keycode_t key = translate_scancode_set1(key_code);
         char ascii_key = keycode_to_char(key);
-        kputchar(COLOR_YELLOW, COLOR_RED, ascii_key);
+        kputchar(COLOR_LIGHT_GREY, COLOR_BLACK, ascii_key);
         // kprintf_hex64(COLOR_YELLOW, COLOR_RED, key_code);
     }
 
