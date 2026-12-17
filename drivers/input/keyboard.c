@@ -44,28 +44,39 @@ typedef enum keycode {
     KEY_7,
     KEY_8,
     KEY_9,
+    KEY_BACKTICK,
+    KEY_HYPHEN,
+    KEY_EQUALS,
+    KEY_BACKSLASH,
     KEY_SPACE,
     KEY_COUNT
 } keycode_t;
 
 static const keycode_t scancode_to_keycode[128] = {
-    [0x1E] = KEY_A, [0x30] = KEY_B,    [0x2E] = KEY_C, [0x20] = KEY_D, [0x12] = KEY_E,
-    [0x21] = KEY_F, [0x22] = KEY_G,    [0x23] = KEY_H, [0x17] = KEY_I, [0x24] = KEY_J,
-    [0x25] = KEY_K, [0x26] = KEY_L,    [0x32] = KEY_M, [0x31] = KEY_N, [0x18] = KEY_O,
-    [0x19] = KEY_P, [0x10] = KEY_Q,    [0x13] = KEY_R, [0x1F] = KEY_S, [0x14] = KEY_T,
-    [0x16] = KEY_U, [0x2F] = KEY_V,    [0x11] = KEY_W, [0x2D] = KEY_X, [0x15] = KEY_Y,
-    [0x2C] = KEY_Z, [0x0B] = KEY_0,    [0x02] = KEY_1, [0x03] = KEY_2, [0x04] = KEY_3,
-    [0x05] = KEY_4, [0x06] = KEY_5,    [0x07] = KEY_6, [0x08] = KEY_7, [0x09] = KEY_8,
-    [0x0A] = KEY_9, [0x39] = KEY_SPACE};
+    [0x1E] = KEY_A,        [0x30] = KEY_B,      [0x2E] = KEY_C,      [0x20] = KEY_D,
+    [0x12] = KEY_E,        [0x21] = KEY_F,      [0x22] = KEY_G,      [0x23] = KEY_H,
+    [0x17] = KEY_I,        [0x24] = KEY_J,      [0x25] = KEY_K,      [0x26] = KEY_L,
+    [0x32] = KEY_M,        [0x31] = KEY_N,      [0x18] = KEY_O,      [0x19] = KEY_P,
+    [0x10] = KEY_Q,        [0x13] = KEY_R,      [0x1F] = KEY_S,      [0x14] = KEY_T,
+    [0x16] = KEY_U,        [0x2F] = KEY_V,      [0x11] = KEY_W,      [0x2D] = KEY_X,
+    [0x15] = KEY_Y,        [0x2C] = KEY_Z,      [0x0B] = KEY_0,      [0x02] = KEY_1,
+    [0x03] = KEY_2,        [0x04] = KEY_3,      [0x05] = KEY_4,      [0x06] = KEY_5,
+    [0x07] = KEY_6,        [0x08] = KEY_7,      [0x09] = KEY_8,      [0x0A] = KEY_9,
+    [0x29] = KEY_BACKTICK, [0x0C] = KEY_HYPHEN, [0x0D] = KEY_EQUALS, [0x2B] = KEY_BACKSLASH,
+    [0x39] = KEY_SPACE};
 
 static const char keycode_to_ascii[KEY_COUNT] = {
-    [KEY_NONE] = '\0', [KEY_A] = 'a',    [KEY_B] = 'b', [KEY_C] = 'c', [KEY_D] = 'd', [KEY_E] = 'e',
-    [KEY_F] = 'f',     [KEY_G] = 'g',    [KEY_H] = 'h', [KEY_I] = 'i', [KEY_J] = 'j', [KEY_K] = 'k',
-    [KEY_L] = 'l',     [KEY_M] = 'm',    [KEY_N] = 'n', [KEY_O] = 'o', [KEY_P] = 'p', [KEY_Q] = 'q',
-    [KEY_R] = 'r',     [KEY_S] = 's',    [KEY_T] = 't', [KEY_U] = 'u', [KEY_V] = 'v', [KEY_W] = 'w',
-    [KEY_X] = 'x',     [KEY_Y] = 'y',    [KEY_Z] = 'z', [KEY_0] = '0', [KEY_1] = '1', [KEY_2] = '2',
-    [KEY_3] = '3',     [KEY_4] = '4',    [KEY_5] = '5', [KEY_6] = '6', [KEY_7] = '7', [KEY_8] = '8',
-    [KEY_9] = '9',     [KEY_SPACE] = ' '};
+    [KEY_NONE] = '\0',      [KEY_A] = 'a',        [KEY_B] = 'b',      [KEY_C] = 'c',
+    [KEY_D] = 'd',          [KEY_E] = 'e',        [KEY_F] = 'f',      [KEY_G] = 'g',
+    [KEY_H] = 'h',          [KEY_I] = 'i',        [KEY_J] = 'j',      [KEY_K] = 'k',
+    [KEY_L] = 'l',          [KEY_M] = 'm',        [KEY_N] = 'n',      [KEY_O] = 'o',
+    [KEY_P] = 'p',          [KEY_Q] = 'q',        [KEY_R] = 'r',      [KEY_S] = 's',
+    [KEY_T] = 't',          [KEY_U] = 'u',        [KEY_V] = 'v',      [KEY_W] = 'w',
+    [KEY_X] = 'x',          [KEY_Y] = 'y',        [KEY_Z] = 'z',      [KEY_0] = '0',
+    [KEY_1] = '1',          [KEY_2] = '2',        [KEY_3] = '3',      [KEY_4] = '4',
+    [KEY_5] = '5',          [KEY_6] = '6',        [KEY_7] = '7',      [KEY_8] = '8',
+    [KEY_9] = '9',          [KEY_BACKTICK] = '`', [KEY_HYPHEN] = '-', [KEY_EQUALS] = '=',
+    [KEY_BACKSLASH] = '\\', [KEY_SPACE] = ' '};
 
 static keycode_t translate_scancode_set1(uint8_t scancode)
 {
